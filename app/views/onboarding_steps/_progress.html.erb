@@ -1,0 +1,29 @@
+<% steps = { 1 => "Personal details", 2 => "Delivery address", 3 => "Meal preferences" } %>
+
+<div class="flex items-start mb-8">
+  <% steps.each do |number, label| %>
+    <% completed = number < step %>
+    <% active    = number == step %>
+
+    <% unless number == 1 %>
+      <div class="flex-1 h-px mt-4 <%= completed ? 'bg-green-400' : 'bg-stone-200' %>"></div>
+    <% end %>
+
+    <div class="flex flex-col items-center gap-1.5">
+      <div class="w-8 h-8 rounded-full flex items-center justify-center
+                  <%= completed ? 'bg-green-500' : active ? 'bg-green-600' : 'bg-stone-100' %>">
+        <% if completed %>
+          <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        <% else %>
+          <span class="text-sm font-semibold <%= active ? 'text-white' : 'text-stone-400' %>"><%= number %></span>
+        <% end %>
+      </div>
+      <span class="text-xs font-medium whitespace-nowrap
+                   <%= active ? 'text-stone-700' : completed ? 'text-stone-500' : 'text-stone-400' %>">
+        <%= label %>
+      </span>
+    </div>
+  <% end %>
+</div>
