@@ -3,7 +3,8 @@ class Onboarding < ApplicationRecord
   has_many :onboarding_dietary_options, dependent: :destroy
   has_many :dietary_options, through: :onboarding_dietary_options
 
-  before_create { self.token ||= SecureRandom.hex(16) }
+  before_create  { self.token ||= SecureRandom.hex(16) }
+  before_validation { self.email = email.downcase.strip if email.present? }
 
   scope :complete,   -> { where.not(completed_at: nil) }
   scope :incomplete, -> { where(completed_at: nil) }
