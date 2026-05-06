@@ -42,7 +42,7 @@ class OnboardingStepsController < ApplicationController
   def enforce_step_order
     valid   = STEP_FORM_CLASSES.key?(current_step)
     on_time = current_step <= @onboarding.current_step
-    redirect_to onboarding_step_path(@onboarding, @onboarding.current_step) unless valid && on_time
+    redirect_to onboarding_step_path(@onboarding, [@onboarding.current_step, LAST_STEP].min) unless valid && on_time
   end
 
   def load_dietary_options
@@ -51,7 +51,7 @@ class OnboardingStepsController < ApplicationController
 
   def advance_and_redirect
     next_step = current_step + 1
-    @onboarding.update!(current_step: next_step)
+    @onboarding.update!(current_step: next_step) if next_step > @onboarding.current_step
     if next_step > LAST_STEP
       redirect_to summary_onboarding_path(@onboarding)
     else

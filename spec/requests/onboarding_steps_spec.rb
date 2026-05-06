@@ -12,6 +12,12 @@ RSpec.describe "Onboarding Steps", type: :request do
       expect(response).to redirect_to(onboarding_step_path(onboarding, 1))
     end
 
+    it "redirects to the last step when current_step is beyond the wizard" do
+      onboarding.update!(current_step: 4)
+      get onboarding_step_path(onboarding, 4)
+      expect(response).to redirect_to(onboarding_step_path(onboarding, 3))
+    end
+
     it "allows navigating back to a completed step" do
       onboarding.update!(current_step: 3)
       get onboarding_step_path(onboarding, 1)
@@ -41,6 +47,12 @@ RSpec.describe "Onboarding Steps", type: :request do
       it "advances current_step" do
         patch onboarding_step_path(onboarding, 1), params: valid_params
         expect(onboarding.reload.current_step).to eq(2)
+      end
+
+      it "does not regress current_step when resubmitting a completed step" do
+        onboarding.update!(current_step: 3)
+        patch onboarding_step_path(onboarding, 1), params: valid_params
+        expect(onboarding.reload.current_step).to eq(3)
       end
     end
 
